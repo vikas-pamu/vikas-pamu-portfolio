@@ -81,7 +81,7 @@ splits.forEach(function(el){
 
 /* Scroll & initial viewport reveals */
 d.querySelectorAll(".work-heading,.r2,.journey,.prototype,.uis").forEach(function(el){el.classList.add("reveal")});
-var targets=[].slice.call(d.querySelectorAll(".r,.reveal,[data-split],#steps,#tools-row"));
+var targets=[].slice.call(d.querySelectorAll(".r,.reveal,[data-split],#steps,#tools-row,#ai-grid"));
 if("IntersectionObserver" in window){
   var io=new IntersectionObserver(function(es){
     es.forEach(function(e){

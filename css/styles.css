@@ -147,6 +147,33 @@ body:has(.hero) .hd{background:rgba(250,249,245,.94);border-color:#1111;padding-
 .skills-list li{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--ink)}
 .skills-list li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);border:1px solid var(--ink);flex:none}
 
+/* Section 06B: AI Design Tools */
+.ai-sec{border-top:1px solid var(--line);padding-block:clamp(40px,5.5vw,72px)}
+.ai-head{display:grid;grid-template-columns:minmax(220px,.9fr) minmax(0,1.4fr);gap:16px 36px;align-items:end;margin-bottom:28px}
+.ai-head h2{line-height:1.05}
+.ai-lead{font-size:clamp(15px,1.2vw,16.5px);color:var(--mut);line-height:1.6;max-width:58ch;margin:0}
+.ai-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ai-card{background:var(--w);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 8px 22px -14px rgba(17,17,17,.14);opacity:0;transform:translateY(16px);transition:opacity .35s var(--ease) calc(var(--i) * .06s),transform .3s var(--ease) calc(var(--i) * .06s),border-color .28s var(--ease),box-shadow .28s var(--ease)}
+.ai-grid.in .ai-card{opacity:1;transform:none}
+.ai-grid.in .ai-card:hover{transform:translateY(-4px);border-color:var(--lime);box-shadow:var(--sh);transition-delay:0s}
+.ai-ic{width:48px;height:48px;border-radius:14px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);margin-bottom:16px;flex:none;transition:border-color .28s var(--ease),background-color .28s var(--ease)}
+.ai-card:hover .ai-ic{border-color:var(--lime)}
+.ai-ic svg{display:block;flex:none}
+.ai-card h3{font-size:17px;font-weight:700;line-height:1.25;margin:0 0 8px}
+.ai-card p{font-size:14px;line-height:1.58;color:var(--mut);margin:0}
+@media(max-width:980px){
+.ai-head{grid-template-columns:1fr}
+.ai-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){
+.ai-grid{gap:12px}
+.ai-card{padding:16px;border-radius:16px}
+.ai-ic{width:42px;height:42px;border-radius:12px;margin-bottom:12px}
+.ai-ic svg{width:22px;height:22px}
+.ai-card h3{font-size:15.5px}
+.ai-card p{font-size:13px;line-height:1.5}
+}
+
 /* Section 07: Dark Contact Section */
 .ct-wrap{padding-block:clamp(24px,4vw,48px) clamp(40px,5vw,64px)}
 .ct-card{position:relative;border-radius:26px;background:#141414;color:#fff;padding:clamp(28px,4vw,44px) clamp(24px,4vw,44px);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px 32px;overflow:hidden;box-shadow:0 28px 60px -24px rgba(17,17,17,.45)}
@@ -263,7 +290,7 @@ body:has(.hero) .hd{background:rgba(250,249,245,.94);border-color:#1111;padding-
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
-.r,.e,.step-ic,.tl{opacity:1!important;transform:none!important}
+.r,.e,.step-ic,.tl,.ai-card{opacity:1!important;transform:none!important}
 .w>span{transform:none!important}
 .steps::before{transform:none!important}
 }
@@ -335,7 +362,7 @@ html{scroll-behavior:auto}
  .frame{padding:18px}
 }
 
-html:not(.js) :is(.r,.step-ic,.tl){opacity:1;transform:none}
+html:not(.js) :is(.r,.step-ic,.tl,.ai-card){opacity:1;transform:none}
 html:not(.js) .prototype{display:none}
 
 /* Paged project gallery */
@@ -418,5 +445,7 @@ html[data-theme="dark"]{color-scheme:dark;--ink:#f7f7f2;--w:#232521;--mut:#c1c4b
 [data-theme="dark"] .back-step:disabled{color:var(--mut)}
 [data-theme="dark"] .step-ic{box-shadow:none}
 [data-theme="dark"] .tl-ic{background:#faf9f5}
+[data-theme="dark"] .ai-card{box-shadow:0 10px 24px -16px rgba(0,0,0,.45)}
+[data-theme="dark"] .ai-ic{background:#1b1d19}
 [data-theme="dark"] .ct-card,[data-theme="dark"] .journey{border:1px solid var(--line)}
 [data-theme="dark"] .portrait::before{border-color:#ffffff29}
